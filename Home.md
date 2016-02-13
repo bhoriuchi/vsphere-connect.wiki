@@ -3,7 +3,38 @@
 # vsphere-connect
 ---
 
-A Promise based vSphere client. Allows you to search managed objects and execute methods. More functionality will be provided in future releases.
+A [`bluebird`](https://github.com/petkaantonov/bluebird) Promise based vSphere client. Allows you to search managed objects and execute methods. More functionality will be provided in future releases.
+
+---
+
+#### Basic Example
+```js
+var connect = require('vsphere-connect');
+
+// create a client and automatically log in
+connect.createClient({
+    host: 'vcenter.mydomain.com',
+    username: 'administrator@vsphere.local',
+    password: 'vmware1',
+    ignoreSSL: true,
+    autoLogin: true
+})
+.then(function(client) {
+
+    // retrieve 2 virtual machines by id
+    return client.retrieve({
+        type: 'VirtualMachine',
+        id: ['vm-1234', 'vm-5678'],
+        properties: ['name', 'config.version']
+    })
+    .then(function(results) {
+        // process results
+    });
+})
+.caught(function(err) {
+    // handle error
+});
+```
 
 ---
 
@@ -94,55 +125,61 @@ Destroy a Managed Object
 
 **`Returns`** `{Promise}` - Returns a Promise that resolves to the destroy task
 
+---
 
+##### client.rename(`args`)
+Destroy a Managed Object
 
-### Examples
+**`Parameters`**
+* **`args`** `{Object}` - Arguments hash
+  * **`type`** `{string}` - Managed Object type
+  * **`id`** `{string}` - Id of object to rename
+  * **`name`** `{string}` - New Name
+  * **[`async=true`]** `{boolean}` - If `false`, the task generated will be monitored to completion and returned
+  * **[`delay=250`]** `{number}` - Delay in milliseconds between monitor queries for `async=false`
+  * **[`timeout=0`]** `{number}` - Time in milliseconds before the monitor operation should timeout, 0 for never
 
-##### Search
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the rename task
+
+---
+
+##### client.time()
+Returns the server time
+
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the server time
+
+---
+
+##### util.moRef(`type`, `id`)
+Creates a ManagedObjectReference
+
+* **`type`** `{string}` - Managed Object type
+* **`id`** `{string}` - Id of object
+
+**`Returns`** `{ManagedObjectReference}` - Returns a ManagedObjectReference that can be used with `client.method()`
+
+---
+
+### Event Monitor
+
+`vsphere-connect` has the option to periodically query the viServer for recent events. These events are then emitted from the client. This means that events are not real time but may still be useful. A user defined interval for polling can be set when creating the client to allow for more frequent event queries. The event monitor also emits an `emitlog` event after every interval so it can also be used to track the status of the event monitor.
+
+---
+
+#### Generic Method Example
 
 ```js
-// require module
-var connect = require('../lib');
-
-// create a new client instance
-var viclient = new connect.Client();
-
-// connect to vsphere
-viclient('myhost.mydomain.com', 'vSphereUsername', 'password', true)
-.then(function(client) {
-
-    // search for a specific VM
-    return client.searchManagedObjects({
-		type: 'VirtualMachine',
-		id: ['vm-123'],      // omit to return all VMs
-		properties: ['name'] // string literal all for all properties
-	})
-	.then(function(result) {
-	    // print the results
-		console.log(JSON.stringify(result, null, '  '));
-		
-		// log out
-		return client.logOut();
-	})
-	.caught(function(err) {
-        // handle error
-	});
-});
-
-```
-
-##### Generic Method Usage
-
-```js
-// require module
-var connect = require('../lib');
+var connect = require('vsphere-connect');
 var util    = connect.util;
 
-// create a new client instance
-var viclient = new connect.Client();
-
-// connect to vsphere
-viclient('myhost.mydomain.com', 'vSphereUsername', 'password', true)
+// create a client and automatically log in
+connect.createClient({
+    host: 'vcenter.mydomain.com',
+    username: 'administrator@vsphere.local',
+    password: 'vmware1',
+    ignoreSSL: true,
+    autoLogin: true
+})
 .then(function(client) {
     
     // create a destroy task to remove a vm
@@ -150,21 +187,36 @@ viclient('myhost.mydomain.com', 'vSphereUsername', 'password', true)
         _this: util.moRef('VirtualMachine', 'vm-123')
     })
     .then(function(result) {
-        return {
-            Task: result.$value
-        };
+        // process the results
     });
 });
 
 ```
 
+---
 
+#### Event Example
 
-### Tools
+```js
+var connect = require('vsphere-connect');
+var util    = connect.util;
 
-Created with [Nodeclipse](https://github.com/Nodeclipse/nodeclipse-1)
- ([Eclipse Marketplace](http://marketplace.eclipse.org/content/nodeclipse), [site](http://www.nodeclipse.org))   
-
-Nodeclipse is free open-source project that grows with your contributions.
-
-
+// create a client and automatically log in
+connect.createClient({
+    host: 'vcenter.mydomain.com',
+    username: 'administrator@vsphere.local',
+    password: 'vmware1',
+    ignoreSSL: true,
+    autoLogin: true,
+    events: {
+        interval: 10000 // every 10 seconds
+    }
+})
+.then(function(client) {
+    
+    // add event listener
+    client.on('TaskEvent', function(task) {
+        // process task
+    });
+});
+```
