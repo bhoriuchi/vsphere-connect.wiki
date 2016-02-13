@@ -79,7 +79,20 @@ Creates a new vSphere client
 
 **`Returns`** `{Promise}` - Returns a Promise that resolves to the results of the retrieval
 
+---
 
+##### client.destroy(`args`)
+Destroy a Managed Object
+
+**`Parameters`**
+* **`args`** `{Object}` - Arguments hash
+  * **`type`** `{string}` - Managed Object type
+  * **`id`** `{string}` - Id of object to destroy
+  * **[`async=true`]** `{boolean}` - If `false`, the task generated will be monitored to completion and returned
+  * **[`delay=250`]** `{number}` - Delay in milliseconds between monitor queries for `async=false`
+  * **[`timeout=0`]** `{number}` - Time in milliseconds before the monitor operation should timeout, 0 for never
+
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the destroy task
 
 
 
