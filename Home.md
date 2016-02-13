@@ -40,7 +40,7 @@ connect.createClient({
 
 ### API
 
-##### createClient(`args`)
+##### connect.createClient(`args`)
 Creates a new vSphere client
 
 **`Parameters`**
