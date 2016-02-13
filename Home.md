@@ -27,6 +27,59 @@ Creates a new vSphere client
 
 **`Returns`** `{Promise}` - Returns a Promise that resolves to a viClient instance
 
+---
+
+##### client.logIn(`args`)
+Log into vSphere. Not necessary if `autoLogin=true` was passed to `createClient()`
+
+**`Parameters`**
+* **`args`** `{Object}` - Arguments hash
+  * **[`username`]** `{string}` - User name to log in with. Optional if using a session id to login
+  * **[`password`]** `{string}` - Password. Required if using username to log in
+  * **[`sessionId`]** `{string}` - Session Id to authenticate with
+  * **[`exclusive=false`]** `{boolean}` - If true, terminate all other sessions from the same user and IP keeping the current. Useful for service crash and restart
+  * **[`maxRetry=1`]** `{number}` - Number of times to try reconnecting after receiving a `NotAuthenticatedFault`
+
+**`Returns`** `{Promise}` - Returns a Promise that resolves to a session object
+
+**`Events`** - `login`
+
+---
+
+##### client.logOut()
+Log out of vSphere
+
+**`Returns`** `{Promise}` - Returns a Promise
+
+**`Events`** - `logout`
+
+---
+
+##### client.method(`name`, `args`)
+Executes a vSphere method
+
+**`Parameters`**
+* **`name`** `{string}` - Method name
+* **`args`** `{Object}` - Arguments for the method
+
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the method output
+
+---
+
+##### client.retrieve(`args`)
+Creates a new vSphere client
+
+**`Parameters`**
+* **`args`** `{Object}` - Arguments hash
+  * **`type`** `{string}` - Managed Object type
+  * **[`id`]** `{string | string[]}` - Id or array of Ids to retrieve
+  * **[`container=rootFolder`]** `{ManagedObjectReference}` - Container to start search from
+  * **[`recursive=true`]** `{boolean}` - Recursive search
+  * **[`properties`]** `{string | string[]}` - if "all" all properties retrieved. Otherwise array of dot notation properties
+
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the results of the retrieval
+
+
 
 
 
