@@ -3,7 +3,31 @@
 # vsphere-connect
 ---
 
-A Promise based vSphere client. Allows you to search managed objects and execute methods.
+A Promise based vSphere client. Allows you to search managed objects and execute methods. More functionality will be provided in future releases.
+
+---
+
+### API
+
+##### createClient(`args`)
+Creates a new vSphere client
+
+**`Parameters`**
+* **`args`** `{Object}` - Arguments hash
+  * **`host`** `{string}` - viServer DNS name or IP
+  * **[`username`]** `{string}` - User name to log in with. Optional if using a session id to login
+  * **[`password`]** `{string}` - Password. Required if using username to log in
+  * **[`sessionId`]** `{string}` - Session Id to authenticate with
+  * **[`ignoreSSL=false`]** `{boolean}` - Ignore invalid SSL certificates during login
+  * **[`autoLogin=false`]** `{boolean}` - If true, automatically log in after client creation
+  * **[`exclusive=false`]** `{boolean}` - If true, terminate all other sessions from the same user and IP keeping the current. Useful for service crash and restart
+  * **[`maxRetry=1`]** `{number}` - Number of times to try reconnecting after receiving a `NotAuthenticatedFault`
+  * **[`events`]** `{Object | boolean}` - Query the viServer for events and emit those events as javascript events from the client
+    * **[`interval=60000`]** `{number}` - Time in milliseconds between Event queries
+
+**`Returns`** `{Promise}` - Returns a Promise that resolves to a viClient instance
+
+
 
 
 ### Examples
