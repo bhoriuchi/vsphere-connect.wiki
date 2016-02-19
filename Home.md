@@ -5,6 +5,9 @@
 
 A [`bluebird`](https://github.com/petkaantonov/bluebird) Promise based vSphere client. Allows you to search managed objects and execute methods. More functionality will be provided in future releases.
 
+[`WIKI`](https://github.com/bhoriuchi/vsphere-connect/wiki)
+[`Change Log`](https://github.com/bhoriuchi/vsphere-connect/wiki/Change-Log)
+
 ---
 
 #### Basic Example
@@ -60,6 +63,16 @@ Creates a new vSphere client
 
 ---
 
+##### connect.format(`result`)
+Formats the SOAP response from `client.method()` into a `JSON` object
+
+**`Parameters`**
+* **`result`** `{Object}` - Result of a call to `client.method()`
+
+**`Returns`** `{Object}` - Returns a formatted `JSON` object
+
+---
+
 ##### client.logIn(`args`)
 Log into vSphere. Not necessary if `autoLogin=true` was passed to `createClient()`
 
@@ -73,7 +86,8 @@ Log into vSphere. Not necessary if `autoLogin=true` was passed to `createClient(
 
 **`Returns`** `{Promise}` - Returns a Promise that resolves to a session object
 
-**`Events`** - `login`
+**`Events`**
+  * **`login`** `{Object | string}` - The session or session id
 
 ---
 
@@ -82,7 +96,8 @@ Log out of vSphere
 
 **`Returns`** `{Promise}` - Returns a Promise
 
-**`Events`** - `logout`
+**`Events`**
+  * **`logout`** `{string[]}` - Array of session IDs logged out or terminated
 
 ---
 
@@ -97,18 +112,24 @@ Executes a vSphere method
 
 ---
 
-##### client.retrieve(`args`)
-Creates a new vSphere client
+##### client.retrieve(`args`, [`options`])
+Retrieves a set of objects with the specified properties by type or id
 
 **`Parameters`**
-* **`args`** `{Object}` - Arguments hash
+* **`args`** `{Object | Object[]}` - Arguments hash or array of arguments hash. If an array, multiple types can be specified for retrieval each with their own unique property set
   * **`type`** `{string}` - Managed Object type
   * **[`id`]** `{string | string[]}` - Id or array of Ids to retrieve
   * **[`container=rootFolder`]** `{ManagedObjectReference}` - Container to start search from
   * **[`recursive=true`]** `{boolean}` - Recursive search
   * **[`properties`]** `{string | string[]}` - if "all" all properties retrieved. Otherwise array of dot notation properties
+* **[`options`]** `{Object}` - Options hash
+  * **[`maxObjects`]** `{number}` - Maximum objects retrieved
 
 **`Returns`** `{Promise}` - Returns a Promise that resolves to the results of the retrieval
+
+**`Events`**
+* **`result`** `{Object}` - Result output of the method
+* **`error`** `{Object}` - Error thrown by method
 
 ---
 
@@ -128,7 +149,7 @@ Destroy a Managed Object
 ---
 
 ##### client.rename(`args`)
-Destroy a Managed Object
+Rename a Managed Object
 
 **`Parameters`**
 * **`args`** `{Object}` - Arguments hash
@@ -142,6 +163,40 @@ Destroy a Managed Object
 **`Returns`** `{Promise}` - Returns a Promise that resolves to the rename task
 
 ---
+
+##### client.findParentType(`args`)
+Finds the next parent of a specific type from a starting object (i.e. find the cluster a VM is located in even if there are resource pools in between). Optionally if parent types are nested (like resource pools) a root option can be passed to get the root parent type. 
+
+**`Parameters`**
+* **`args`** `{Object}` - Arguments hash
+  * **`type`** `{string}` - Managed Object type
+  * **`id`** `{string}` - Id of object to rename
+  * **`parentType`** `{string}` - Parent type name
+  * **[`root=false`]** `{boolean}` - Whether or not to ascend up the parent tree until the root parent is found
+
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the parent reference
+
+---
+
+##### client.emitUpdates(`args`, [`options`])
+Monitors a list of properties on one or more object types for changes and emits the changes as an event. Updates are checked on an interval that must be greater than or equal to one minute.
+
+**`Parameters`**
+* **`args`** `{Object | Object[]}` - Arguments hash or array of arguments hash. If an array, multiple types can be specified for retrieval each with their own unique property set
+  * **`type`** `{string}` - Managed Object type
+  * **[`id`]** `{string | string[]}` - Id or array of Ids to retrieve
+  * **[`container=rootFolder`]** `{ManagedObjectReference}` - Container to start search from
+  * **[`recursive=true`]** `{boolean}` - Recursive search
+  * **[`properties`]** `{string | string[]}` - if "all" all properties retrieved. Otherwise array of dot notation properties
+* **[`options`]** `{Object}` - Options hash
+  * **[`interval`]** `{number}` - Time in milliseconds between update checks
+
+**`Events`**
+* **`updates`** `{Object[]}` - The objects and their updates. No event will be emitted if there are no updates
+
+---
+
+
 
 ##### client.time()
 Returns the server time
