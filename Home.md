@@ -110,6 +110,10 @@ Executes a vSphere method
 
 **`Returns`** `{Promise}` - Returns a Promise that resolves to the method output
 
+**`Events`**
+  * **`method.error`** `{SoapError}` - SOAP Error
+  * **`method.result`** `{SoapResult}` - SOAP Result
+
 ---
 
 ##### client.retrieve(`args`, [`options`])
@@ -125,11 +129,8 @@ Retrieves a set of objects with the specified properties by type or id
 * **[`options`]** `{Object}` - Options hash
   * **[`maxObjects`]** `{number}` - Maximum objects retrieved
 
-**`Returns`** `{Promise}` - Returns a Promise that resolves to the results of the retrieval
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the formatted results of the retrieval
 
-**`Events`**
-* **`result`** `{Object}` - Result output of the method
-* **`error`** `{Object}` - Error thrown by method
 
 ---
 
@@ -141,10 +142,10 @@ Destroy a Managed Object
   * **`type`** `{string}` - Managed Object type
   * **`id`** `{string}` - Id of object to destroy
   * **[`async=true`]** `{boolean}` - If `false`, the task generated will be monitored to completion and returned
-  * **[`delay=250`]** `{number}` - Delay in milliseconds between monitor queries for `async=false`
+  * **[`delay=1000`]** `{number}` - Delay in milliseconds between monitor queries for `async=false`
   * **[`timeout=0`]** `{number}` - Time in milliseconds before the monitor operation should timeout, 0 for never
 
-**`Returns`** `{Promise}` - Returns a Promise that resolves to the destroy task
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the ManagedObjectReference of the destroy task
 
 ---
 
@@ -157,10 +158,10 @@ Rename a Managed Object
   * **`id`** `{string}` - Id of object to rename
   * **`name`** `{string}` - New Name
   * **[`async=true`]** `{boolean}` - If `false`, the task generated will be monitored to completion and returned
-  * **[`delay=250`]** `{number}` - Delay in milliseconds between monitor queries for `async=false`
+  * **[`delay=1000`]** `{number}` - Delay in milliseconds between monitor queries for `async=false`
   * **[`timeout=0`]** `{number}` - Time in milliseconds before the monitor operation should timeout, 0 for never
 
-**`Returns`** `{Promise}` - Returns a Promise that resolves to the rename task
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the ManagedObjectReference of the rename task
 
 ---
 
@@ -174,7 +175,7 @@ Finds the next parent of a specific type from a starting object (i.e. find the c
   * **`parentType`** `{string}` - Parent type name
   * **[`root=false`]** `{boolean}` - Whether or not to ascend up the parent tree until the root parent is found
 
-**`Returns`** `{Promise}` - Returns a Promise that resolves to the parent reference
+**`Returns`** `{Promise}` - Returns a Promise that resolves to the parent's ManagedObjectReference
 
 ---
 
@@ -204,6 +205,21 @@ Returns the server time
 **`Returns`** `{Promise}` - Returns a Promise that resolves to the server time
 
 ---
+
+
+##### client.monitor.task(`id`, [`delay`], [`timeout`])
+Monitors a task until it completes or times out
+
+**`Parameters`**
+* **`id`** `{String}` - Task id to monitor
+* **[`delay=1000`]** `{number}` - Delay in milliseconds between status polls
+* **[`timeout=0`]** `{number}` - Time in milliseconds before the monitor times out. 0 for no timeout
+
+**`Returns`** `{Promise}` - Returns a Promise that resolves to task info after the task has been completed
+
+**`Events`**
+* **`task.state`** `{Object}` - Emits the task id and state on each poll cycle
+
 
 ##### util.moRef(`type`, `id`)
 Creates a ManagedObjectReference
