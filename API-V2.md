@@ -1,0 +1,24 @@
+# API v2
+
+#### `VSphereConnect` ( `host`, `options` )
+
+**Parameters**
+
+* `host` { `String` } - hostname, FQDN, or ip address to a vCenter or ESX(i) host
+* `options` { `Object` } - options hash
+  * `username` { `String` } - vSphere user name, optional if token specified for authentication
+  * `password` { `String` } - corresponding password to username, optional if token specified for authentication
+  * `token` { `String` } - the id portion of a soap cookie. Can be obtained/set via the `v.token()` command after authentication with username/password. Does not work on ESX(i) hosts
+  * [`ignoreSSL=false`] { `Boolean` } - ignore SSL errors/checks
+  * [`login=true`] { `Boolean` } - automatically log in. When false a call to the `.login()` method must be made in order to log in
+  * [`cacheKey`] { `String` | `Function` } - A `String` or `Function` who's return value will be used for indexing the `WSDL` cache. By default the key is created as `VMware-<apiType>-<apiVersion>` (ie `VMware-VirtualCenter-6.0`)
+  * [`soapEvents`] { `Object` } - hash of SOAP event handlers
+    * [`request`] { `Function` } - listens for SOAP `request` events
+    * [`response`] { `Function` } - listens for SOAP `response` events
+    * [`error`] { `Function` } - listens for SOAP `error` events
+    * [`fault`] { `Function` } - listens for SOAP `fault` events
+
+**Returns** - a `v` command/query builder instance
+
+---
+
