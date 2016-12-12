@@ -24,9 +24,13 @@ The `v` instance is a chained command/query builder. A call to the `.run()` meth
 
 ##### Example
 ```js
-v.type('VirtualMachine').get('vm-101').pluck('name').run().then((result) => {
-  console.log(result.name)
-})
+v.type('VirtualMachine')
+  .get('vm-101')
+  .pluck('name')
+  .run()
+  .then((result) => {
+    console.log(result.name)
+  })
 ```
 ---
 
@@ -47,3 +51,74 @@ Gets a single Entity. The type method should be chained before this method
 **Parameters**
 
 * `id` { `String` } - The ManagedEntity ID (e.g. `vm-102`)
+
+---
+
+### `limit` ( `maxResults` ) &#8680; { `v` }
+
+Sets a limit on the number of results to return
+
+**Parameters**
+
+* `maxResults` { `Int` } - Maximum number of results
+
+---
+
+### `logout` ( ) &#8680; { `Promise` }
+
+Immediately logs the user out of vSphere
+
+---
+
+### `nth` ( `index` ) &#8680; { `v` }
+
+Selects the nth result from a collection of results
+
+**Parameters**
+
+* `index` { `Int` } - The index to select
+
+---
+
+### `offset` ( `skip` ) &#8680; { `v` }
+
+Returns results starting from a specific offset. *Note* since the vSphere method `RetrievePropertiesEx` does not have an offset method, all records are selected and then filtered
+
+**Parameters**
+
+* `skip` { `Int` } - Number of results to skip
+
+---
+
+### `run` ( [`callback`] ) &#8680; { `Promise` }
+
+Runs the method chain and returns a `Promise` that resolves to the result. Optionally you can provide an error first callback as a parameter
+
+**Parameters**
+
+* [`callback`] { `Function` } - Error first callback with the signature `callback`(`error`, `result`)
+
+---
+
+### `session` ( ) &#8680; { `v` }
+
+Gets the current session object
+
+---
+
+### `token` ( [`setToken`] ) &#8680; { `v` }
+
+When called with no parameters, returns the current session token that can be used to authenticate. When called with a token, switches authentication to use that token
+
+* [`setToken`] { `String` } - Token to set for authentication
+
+---
+
+### `type` ( `typeName` ) &#8680; { `v` }
+
+Sets the type to query/run commands on. Also creates a new instance of `v`. Additionally several type name aliases have been created to speed development (e.g. `VirtualMachine` has the alias of `vm`)
+
+* `typeName` { `String` } - Type name to set
+
+---
+
