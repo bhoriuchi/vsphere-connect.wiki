@@ -16,8 +16,18 @@
     * [`error`] { `Function` } - listens for SOAP `error` events
     * [`fault`] { `Function` } - listens for SOAP `fault` events
 
-**Returns** - a `v` command/query builder instance
+---
 
+### `v`
+
+The `v` instance is a chained command/query builder. A call to the `.run()` method executes the method chain and returns a `Promise` that resolves to the processed output
+
+##### Example
+```js
+v.type('VirtualMachine').get('vm-101').pluck('name').run().then((result) => {
+  console.log(result.name)
+})
+```
 ---
 
 ### `v.client` ( [`callback`] ) &#8680; { `Promise` }
@@ -27,3 +37,13 @@ Gives user access to the backend client the command/query builder uses. Returns 
 **Parameters**
 
 * [`callback`] { `Function` } - Error first callback with signature `callback`(`error`, `client`)
+
+---
+
+### `get` ( `id` ) &#8680; { `v` }
+
+Gets a single Entity. The type method should be chained before this method
+
+**Parameters**
+
+* `id` { `String` } - The ManagedEntity ID (e.g. `vm-102`)
