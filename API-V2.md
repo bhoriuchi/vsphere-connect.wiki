@@ -1,5 +1,3 @@
-# API v2
-
 #### `VSphereConnect` ( `host`, `options` )
 
 **Parameters**
