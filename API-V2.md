@@ -1,4 +1,4 @@
-### `VSphereConnect` ( `host`, `options` )
+### `VSphereConnect` ( `host`, `options` ) &#8680; { `v` }
 
 **Parameters**
 
@@ -20,3 +20,10 @@
 
 ---
 
+### `v.client` ( [`callback`] ) &#8680; { `Promise` }
+
+Gives user access to the backend client the command/query builder uses. Returns a `Promise` that Resolves to the client instance
+
+**Parameters**
+
+* [`callback`] { `Function` } - Error first callback
