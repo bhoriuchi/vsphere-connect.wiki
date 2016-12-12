@@ -122,3 +122,24 @@ Sets the type to query/run commands on. Also creates a new instance of `v`. Addi
 
 ---
 
+### `client`
+
+If you want to bypass using the `v` query/command builder and use the client directly as you would in the `v1` api you can call `v.client()` to access the client instance
+
+---
+
+### `client.destroy` ( `args`, [`options`], [`callback`] ) &#8680; { `Promise` }
+
+Destroys a ManagedEntity
+
+**Parameters**
+
+* `args` { `Object` } - arguments object
+  * `type` { `String` } - type name, optional if `moRef` specified
+  * `id` { `String` } - id of the ManagedEntity to destroy, optional if `moRef` specified
+  * `moRef` { `ManagedObjectReference` } - optional if `type` and `id` are specified
+* [`options`] { `Object` } - options hash
+  * [`async=true`] { `Boolean` } - when `false`, returns a task monitor that does not resolve until task completion
+* [`callback`] { `Function` } - error first callback that returns the destroy task
+
+---
