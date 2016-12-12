@@ -26,4 +26,4 @@ Gives user access to the backend client the command/query builder uses. Returns 
 
 **Parameters**
 
-* [`callback`] { `Function` } - Error first callback
+* [`callback`] { `Function` } - Error first callback with signature `callback`(`error`, `client`)
