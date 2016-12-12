@@ -44,7 +44,7 @@ Gives user access to the backend client the command/query builder uses. Returns 
 
 ---
 
-### `get` ( `id` ) &#8680; { `v` }
+### `v.get` ( `id` ) &#8680; { `v` }
 
 Gets a single Entity. The type method should be chained before this method
 
@@ -54,7 +54,7 @@ Gets a single Entity. The type method should be chained before this method
 
 ---
 
-### `limit` ( `maxResults` ) &#8680; { `v` }
+### `v.limit` ( `maxResults` ) &#8680; { `v` }
 
 Sets a limit on the number of results to return
 
@@ -64,13 +64,13 @@ Sets a limit on the number of results to return
 
 ---
 
-### `logout` ( ) &#8680; { `Promise` }
+### `v.logout` ( ) &#8680; { `Promise` }
 
 Immediately logs the user out of vSphere
 
 ---
 
-### `nth` ( `index` ) &#8680; { `v` }
+### `v.nth` ( `index` ) &#8680; { `v` }
 
 Selects the nth result from a collection of results
 
@@ -80,7 +80,7 @@ Selects the nth result from a collection of results
 
 ---
 
-### `offset` ( `skip` ) &#8680; { `v` }
+### `v.offset` ( `skip` ) &#8680; { `v` }
 
 Returns results starting from a specific offset. *Note* since the vSphere method `RetrievePropertiesEx` does not have an offset method, all records are selected and then filtered
 
@@ -90,7 +90,7 @@ Returns results starting from a specific offset. *Note* since the vSphere method
 
 ---
 
-### `run` ( [`callback`] ) &#8680; { `Promise` }
+### `v.run` ( [`callback`] ) &#8680; { `Promise` }
 
 Runs the method chain and returns a `Promise` that resolves to the result. Optionally you can provide an error first callback as a parameter
 
@@ -100,13 +100,13 @@ Runs the method chain and returns a `Promise` that resolves to the result. Optio
 
 ---
 
-### `session` ( ) &#8680; { `v` }
+### `v.session` ( ) &#8680; { `v` }
 
 Gets the current session object
 
 ---
 
-### `token` ( [`setToken`] ) &#8680; { `v` }
+### `v.token` ( [`setToken`] ) &#8680; { `v` }
 
 When called with no parameters, returns the current session token that can be used to authenticate. When called with a token, switches authentication to use that token
 
@@ -114,7 +114,7 @@ When called with no parameters, returns the current session token that can be us
 
 ---
 
-### `type` ( `typeName` ) &#8680; { `v` }
+### `v.type` ( `typeName` ) &#8680; { `v` }
 
 Sets the type to query/run commands on. Also creates a new instance of `v`. Additionally several type name aliases have been created to speed development (e.g. `VirtualMachine` has the alias of `vm`)
 
