@@ -1,4 +1,4 @@
-#### `VSphereConnect` ( `host`, `options` )
+## `VSphereConnect` ( `host`, `options` )
 
 **Parameters**
 
